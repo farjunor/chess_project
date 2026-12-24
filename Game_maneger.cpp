@@ -82,11 +82,7 @@ std::string Game_maneger::get_board_str() const
 	return board;
 }
 
-<<<<<<< HEAD:game_manger.cpp
-bool  game_manger::lose(std::string king_location)
-=======
-bool  Game_maneger::lose(std::string& board, std::string king_location)
->>>>>>> 995014288a2131553167b17ea054250419d0129b:Game_maneger.cpp
+bool  Game_maneger::lose( std::string king_location)
 {
 	std::string  temp_board = this->_board;
 	if (is_attacked(king_location, this->_pieces))//אם שח מט הוא ניצח
