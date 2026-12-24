@@ -1,0 +1,199 @@
+#include "game_manger.h"
+#include <iostream>
+#include <string>
+
+#define STARTING_BOARD "RNBQKBNRPPPPPPPP################################pppppppprnbqkbnr0"
+
+game_manger::game_manger()
+{
+	this->_board = STARTING_BOARD;
+	this->_whos_turn = false; // false = white
+	this->set_board(this->_board);
+}
+
+void game_manger::parse_loc(const std::string& loc, int& row, int& col)
+{
+	col = loc[0] - 'a';
+	row = '8' - loc[1];
+}
+
+std::string game_manger::piece_to_str(const Piece* piece) const
+{
+	if (piece == nullptr)
+	{
+		return "";
+	}
+	return piece->get_location();
+}
+
+void game_manger::set_board(std::string board)
+{
+	this->_board = board;
+	int index = 0;
+	for (int i = 0; i < 8; i++)
+	{
+		for (int j = 0; j < 8; j++)
+		{
+			char piece_char = board[index];
+			if (piece_char == '#')
+			{
+				this->_pieces[i][j] = nullptr;
+			}
+			else
+			{
+				this->_pieces[i][j] = new Piece(piece_char);
+			}
+			index++;
+		}
+	}
+}
+
+void game_manger::set_whos_turn(bool whos_turn)
+{
+	this->_whos_turn = whos_turn;
+}
+
+std::string game_manger::get_board_str() const
+{
+	std::string board = "";
+	for (int i = 0; i < 8; i++)
+	{
+		for (int j = 0; j < 8; j++)
+		{
+			if (this->_pieces[i][j] != nullptr)
+			{
+				board += this->_pieces[i][j]->get_type();
+			}	
+			else
+			{
+				board += '#';
+			}
+				
+		}
+	}
+	if (this->_whos_turn)
+	{
+		board += '1';
+	}
+	else
+	{
+		board += '0';
+	}
+	return board;
+}
+
+bool  game_manger::lose(std::string& board, std::string king_location)
+{
+	std::string  temp_board = this->_board;
+	if (is_attacked(king_location, this->_pieces))//אם שח מט הוא ניצח
+	{
+		Piece* temp_pieces[8][8];
+		for (int i = 0; i < 8; i++)
+		{
+			for (int j = 0; j < 8; j++)
+			{
+				temp_pieces[i][j] = this->_pieces[i][j];
+			}
+		}
+		for(int i = 0; i < 8; i++)
+		{
+			for (int j = 0; j < 8; j++)
+			{
+				for (int u = 0; u < 8; u++)
+				{
+					for (int k = 0; k < 8; k++)
+					{
+						if (temp_pieces[i][j] != nullptr && temp_pieces[i][j]->get_is_black() == this->_whos_turn)
+						{
+							move(piece_to_str(temp_pieces[i][j]), { char('a' + k), char('8' - u) }, temp_pieces);
+							if (is_attacked(king_location, temp_pieces))
+							{
+								this->_board = temp_board;
+								return true;
+							}
+							temp_pieces = this->_pieces;
+						}
+					}
+				}
+			}
+		}
+	}
+	this->_board = temp_board;
+	return false; 
+}
+
+void game_manger::eat(std::string location, Piece* pieces[8][8])
+{
+
+	int r = 0;
+	int c = 0;
+	parse_loc(location, r, c);
+	if (pieces[r][c] != nullptr )
+	{
+		delete pieces[r][c];
+		pieces[r][c] = nullptr;
+	}
+}
+
+void game_manger::move(std::string location, std::string dest, Piece* pieces[8][8])
+{
+	int dest_c = 0;
+	int dest_r = 0;
+	int loc_c = 0;
+	int loc_r = 0;
+	parse_loc(location, loc_r, loc_c);
+	parse_loc(dest, dest_r, dest_c);
+	if (is_valid_move(location, dest, pieces[loc_r][loc_c]))
+	{
+		
+		this->_pieces[dest_r][dest_c] = pieces[loc_r][loc_c];
+		if(pieces[dest_r][dest_c] != nullptr && pieces[dest_r][dest_c]->get_is_black() != pieces[loc_r][loc_c]->get_is_black())
+		{
+			eat(dest, pieces);
+		}
+		this->_pieces[loc_r][loc_c] = nullptr;
+		this->_whos_turn = !this->_whos_turn;
+	}
+	this->_board = get_board_str();
+}
+
+bool game_manger::is_attacked(std::string king_location, Piece* pieces[8][8])
+{
+	std::string location = "";
+	int king_r = 0;
+	int  king_c = 0;
+	parse_loc(king_location, king_r, king_c);
+
+	for (int i = 0; i < 8; i++)
+	{
+		for (int j = 0; j < 8; j++)
+		{
+
+			if (pieces[i][j] != nullptr && pieces[i][j]->get_is_black() != pieces[king_r][king_c]->get_is_black())
+			{
+				location = { char('a' + j), char('8' - i) };
+				if (is_valid_move(location, king_location, pieces[i][j]))
+				{
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
+game_manger::~game_manger()
+{
+	for (int i = 0; i < 8; i++)
+	{
+		for (int j = 0; j < 8; j++)
+		{
+			if (this->_pieces[i][j] != nullptr)
+			{
+				delete this->_pieces[i][j];
+				this->_pieces[i][j] = nullptr;
+			}
+		}
+	}
+}
+
