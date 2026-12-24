@@ -73,7 +73,11 @@ std::string Game_maneger::get_board_str() const
 	return board;
 }
 
+<<<<<<< HEAD
+bool  Game_maneger::lose( std::string king_location)
+=======
 bool Game_maneger::lose(std::string& board, std::string king_location)
+>>>>>>> 29fe39dbbbe3e14d41540bbc670280d36e62f10a
 {
 	int king_r = 0;
 	int king_c = 0;
