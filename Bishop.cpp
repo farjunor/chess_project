@@ -2,29 +2,19 @@
 #include <cmath>
 
 
-Bishop::Bishop(bool isBlack)
+Bishop::Bishop(std::string location, std::string type, bool is_black) : Piece(type, location, is_black)
 {
-	if (isBlack)
-	{
-		this->_type = "b";
-	}
-	else
-	{
-		this->_type = "B";
-	}
-	this->_isBlack = isBlack;
-	this->_location = isBlack ? "c8" : "c1";
+	this->_location = location;
+	this->_type = type;
+	this->_isBlack = is_black;
 }
 
 Bishop::~Bishop()
 {
 }
 
-<<<<<<< HEAD
-bool Bishop::is_valid_move(std::string source, std::string destination, Piece* pieces[8][8])
-=======
+
 bool Bishop::is_valid_move(std::string source, std::string destination, Piece* pieces[8][8]) const
->>>>>>> 8c92e5dcdf47bdd7f841ee2678abf9648203d25e
 {
 	int row = '8' - source[1];
 	int col = source[0] - 'a';

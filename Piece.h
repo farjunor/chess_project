@@ -7,6 +7,7 @@ class Piece
 protected:
 	std::string _type;
 	std::string _location;
+	bool _isAttacked;
 	bool _isBlack;
 
 public:

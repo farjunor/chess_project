@@ -2,18 +2,12 @@
 #include "Game_maneger.h"
 #include <math.h>
 
-King::King(bool isBlack)
+King::King(std::string location, std::string type, bool isAttack, bool isBlack) : Piece(type, location, isBlack)
 {
-	if (isBlack)
-	{
-		this->_type = "k";
-	}
-	else
-	{
-		this->_type = "K";
-	}
+	this->_location = location;
+	this->_type = type;
+	this->_isAttacked = isAttack;
 	this->_isBlack = isBlack;
-	this->_location = isBlack ? "e8" : "e1";
 }
 
 King::~King()
@@ -31,7 +25,7 @@ bool King::is_valid_move(std::string source, std::string destination, Piece* pie
 	{
 		return false;
 	}
-	if (abs(new_row - row) > 1 && abs(new_col - col) > 1)
+	if (abs(new_row - row) > 1 || abs(new_col - col) > 1)
 	{
 		return false;
 	}
