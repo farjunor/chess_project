@@ -2,8 +2,10 @@
 #include "Piece.h"
 
 Piece::Piece(std::string type, std::string location, bool isBlack)
-    : _type(type), _location(location), _isBlack(isBlack)
 {
+	this->_type = type;
+	this->_location = location;
+	this->_isBlack = isBlack;
 }
 
 Piece::~Piece()
