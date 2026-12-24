@@ -73,15 +73,7 @@ std::string Game_maneger::get_board_str() const
 	return board;
 }
 
-<<<<<<< HEAD
 bool Game_maneger::lose(std::string& board, std::string king_location)
-=======
-<<<<<<< HEAD:game_manger.cpp
-bool  game_manger::lose(std::string king_location)
-=======
-bool  Game_maneger::lose(std::string& board, std::string king_location)
->>>>>>> 995014288a2131553167b17ea054250419d0129b:Game_maneger.cpp
->>>>>>> 44d403eac46b4cca976bbe1f1690dd41cad869b1
 {
 	int king_r = 0;
 	int king_c = 0;
@@ -89,53 +81,7 @@ bool  Game_maneger::lose(std::string& board, std::string king_location)
 
 	if (this->_pieces[king_r][king_c] == nullptr)
 	{
-<<<<<<< HEAD
 		return false;
-=======
-		Piece* temp_pieces[8][8];
-		for (int i = 0; i < 8; i++)
-		{
-			for (int j = 0; j < 8; j++)
-			{
-				temp_pieces[i][j] = this->_pieces[i][j];
-			}
-		}
-		for(int i = 0; i < 8; i++)
-		{
-			for (int j = 0; j < 8; j++)
-			{
-				for (int u = 0; u < 8; u++)
-				{
-					for (int k = 0; k < 8; k++)
-					{
-						if (temp_pieces[i][j] != nullptr && temp_pieces[i][j]->get_is_black() == this->_whos_turn)
-						{
-							Piece* src_piece = temp_pieces[i][j];
-							Piece* dest_piece = temp_pieces[u][k];
-							if (!(u == i && k == j) && is_valid_move({ char('a' + j), char('8' - i) }, { char('a' + k), char('8' - u) }, src_piece))
-							{
-								temp_pieces[u][k] = src_piece;
-								temp_pieces[i][j] = nullptr;
-								if (!is_attacked(king_location, temp_pieces))
-								{
-									this->_board = temp_board;
-									return false;
-								}
-							}
-							for (int r = 0; r < 8; r++)
-							{
-								for (int c = 0; c < 8; c++)
-								{
-									temp_pieces[r][c] = this->_pieces[r][c];
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-		return true;
->>>>>>> 44d403eac46b4cca976bbe1f1690dd41cad869b1
 	}
 
 	if (!is_attacked(king_location, this->_pieces))
