@@ -1,5 +1,6 @@
 #include "Bishop.h"
 
+
 Bishop::Bishop(bool isBlack)
 {
 	if (isBlack)
@@ -18,7 +19,7 @@ Bishop::~Bishop()
 {
 }
 
-Bishop::is_valid_move(std::string source, std::string destination, Piece* pieces[8][8])
+bool Bishop::is_valid_move(std::string source, std::string destination, Piece* pieces[8][8]) const
 {
 	int row = '8' - source[1];
 	int col = source[0] - 'a';
