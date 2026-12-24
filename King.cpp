@@ -1,11 +1,10 @@
-<<<<<<< HEAD
 #include "King.h"
 #include "Game_maneger.h"
 #include <math.h>
 
 King::King(bool isBlack)
 {
-	if (this->get_is_black()==true)
+	if (isBlack)
 	{
 		this->_type = "k";
 	}
@@ -52,5 +51,3 @@ bool King::is_valid_move(std::string source, std::string destination, Piece* pie
 
 	
 }
-=======
->>>>>>> 8c92e5dcdf47bdd7f841ee2678abf9648203d25e
