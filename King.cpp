@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 #include "King.h"
 #include "Game_maneger.h"
 #include <math.h>
@@ -51,3 +52,5 @@ bool King::is_valid_move(std::string source, std::string destination, Piece* pie
 
 	
 }
+=======
+>>>>>>> 8c92e5dcdf47bdd7f841ee2678abf9648203d25e
