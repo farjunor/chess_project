@@ -3,11 +3,11 @@
 #include <iostream>
 
 
-Rook::Rook(std::sting location, std::string type, bool is_black)
+Rook::Rook(std::string location, std::string type, bool is_black)
 {
-    this->_location = location
-        this->_type = type;
-    this->is_black == is_black;
+    this->_location = location;
+    this->_type = type;
+    this->_isBlack = is_black;
 }
 
 bool Rook::is_valid_move(std::string src, std::string dst, Piece* pieces[8][8])
@@ -29,13 +29,13 @@ bool Rook::is_valid_move(std::string src, std::string dst, Piece* pieces[8][8])
         dis = src[2] - dst[2];
         for (int i = 0; i < abs(dis); i++)
         {
-            if (pieces['a' - src[1]int([src[2]) - dis] != nullptr)
+            if (pieces['a' - src[1]] [int(src[2]) - dis] != nullptr)
             {
                 return false;
             }
         }
     }
-    return true:
+    return true;
 }
 
 Rook::~Rook()
