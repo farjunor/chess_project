@@ -1,8 +1,9 @@
 
 #pragma once
 #include <string>
+#include "Game_maneger.h"
 
-class Piece
+class Piece : public Game_maneger
 {
 protected:
     std::string _type;
@@ -19,5 +20,5 @@ public:
 
     void move(std::string newLocation);
 
-    virtual bool is_valid_move(Piece* pieces[8][8], std::string newLocation) const = 0;
+    virtual bool is_valid_move(Piece* pieces[8][8], std::string location, std::string newLocation) const = 0;
 };
