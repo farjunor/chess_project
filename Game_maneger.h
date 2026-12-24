@@ -2,12 +2,12 @@
 #include "Piece.h"
 #include <string>
 
-class Game_maneger : public Piece
+class Game_maneger
 {
 private:
 	std::string _board;
 	bool _whos_turn; // true = black, false = white
-	Piece* _pieces[8][8];
+	Piece* _pieces[8][8] = {{nullptr}};
 public:
 	Game_maneger();
 	void parse_loc(const std::string& loc, int& row, int& col);
@@ -19,7 +19,7 @@ public:
 	void eat(std::string location, Piece* pieces[8][8]);
 	void move(std::string location, std::string dest, Piece* pieces[8][8]);
 	bool is_attacked(std::string king_location, Piece* pieces[8][8]);
-	bool lose(std::string& board, std::string king_location);
+	bool lose(std::string king_location);
 	~Game_maneger();
 
 

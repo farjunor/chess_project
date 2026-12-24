@@ -1,4 +1,4 @@
-
+#include "Piece.h"
 #include "Game_maneger.h"
 #include <iostream>
 #include <string>
@@ -73,11 +73,8 @@ std::string Game_maneger::get_board_str() const
 	return board;
 }
 
-<<<<<<< HEAD
+
 bool  Game_maneger::lose( std::string king_location)
-=======
-bool Game_maneger::lose(std::string& board, std::string king_location)
->>>>>>> 29fe39dbbbe3e14d41540bbc670280d36e62f10a
 {
 	int king_r = 0;
 	int king_c = 0;
@@ -126,7 +123,7 @@ void Game_maneger::move(std::string location, std::string dest, Piece* pieces[8]
 
 	if (pieces[loc_r][loc_c]->get_is_black() == this->_whos_turn)
 	{
-		if (pieces[loc_r][loc_c]->is_valid_move(pieces, dest))
+		if (pieces[loc_r][loc_c]->is_valid_move(location, dest, pieces))
 		{
 			if (pieces[dest_r][dest_c] != nullptr)
 			{
@@ -166,7 +163,7 @@ bool Game_maneger::is_attacked(std::string king_location, Piece* pieces[8][8])
 			{
 				location = { char('a' + j), char('8' - i) };
 
-				if (pieces[i][j]->is_valid_move(pieces, king_location))
+				if (pieces[i][j]->is_valid_move(location, king_location, pieces))
 				{
 					return true;
 				}
