@@ -15,7 +15,7 @@ public:
 	void set_board(std::string board);
 	void set_whos_turn(bool whos_turn);
 	std::string get_board_str() const;
-	int who_wins(std::string& board, std::string location);
+	bool lose(std::string king_location);
 	void eat(std::string location, Piece* pieces[8][8]);
 	void move(std::string location, std::string dest, Piece* piece);
 	bool is_attacked(std::string king_location, Piece* pieces[8][8]);

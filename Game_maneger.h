@@ -1,0 +1,26 @@
+#pragma once
+#include "Piece.h"
+#include <string>
+
+class Game_maneger : public Piece
+{
+private:
+	std::string _board;
+	bool _whos_turn; // true = black, false = white
+	Piece* _pieces[8][8];
+public:
+	Game_maneger();
+	void parse_loc(const std::string& loc, int& row, int& col);
+	std::string piece_to_str(const Piece* piece) const;
+	void set_board(std::string board);
+	void set_whos_turn(bool whos_turn);
+	std::string get_board_str() const;
+	int who_wins(std::string& board, std::string location);
+	void eat(std::string location, Piece* pieces[8][8]);
+	void move(std::string location, std::string dest, Piece* piece);
+	bool is_attacked(std::string king_location, Piece* pieces[8][8]);
+	~Game_maneger();
+
+
+
+};

@@ -1,21 +1,31 @@
+
 #include "Piece.h"
 
 Piece::Piece(std::string type, std::string location, bool isBlack)
-	: _type(type), _location(location), _isBlack(isBlack) {
-}
-Piece::~Piece() {
-}
-
-std::string Piece::getType() {
-	return _type;
-}
-std::string Piece::getLocation() {
-	return _location;
-}
-bool Piece::getIsBlack() {
-	return _isBlack;
+    : _type(type), _location(location), _isBlack(isBlack)
+{
 }
 
-void Piece::move(std::string newLocation) {
-	_location = newLocation;
+Piece::~Piece()
+{
+}
+
+std::string Piece::get_type()
+{
+    return _type;
+}
+
+std::string Piece::get_location()
+{
+    return _location;
+}
+
+bool Piece::get_is_black()
+{
+    return _isBlack;
+}
+
+void Piece::move(std::string newLocation)
+{
+    _location = newLocation;
 }

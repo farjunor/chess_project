@@ -1,23 +1,23 @@
-#include "game_manger.h"
+#include "Game_maneger.h"
 #include <iostream>
 #include <string>
 
 #define STARTING_BOARD "RNBQKBNRPPPPPPPP################################pppppppprnbqkbnr0"
 
-game_manger::game_manger()
+Game_maneger::Game_maneger()
 {
 	this->_board = STARTING_BOARD;
 	this->_whos_turn = false; // false = white
 	this->set_board(this->_board);
 }
 
-void game_manger::parse_loc(const std::string& loc, int& row, int& col)
+void Game_maneger::parse_loc(const std::string& loc, int& row, int& col)
 {
 	col = loc[0] - 'a';
 	row = '8' - loc[1];
 }
 
-std::string game_manger::piece_to_str(const Piece* piece) const
+std::string Game_maneger::piece_to_str(const Piece* piece) const
 {
 	if (piece == nullptr)
 	{
@@ -26,7 +26,7 @@ std::string game_manger::piece_to_str(const Piece* piece) const
 	return piece->get_location();
 }
 
-void game_manger::set_board(std::string board)
+void Game_maneger::set_board(std::string board)
 {
 	this->_board = board;
 	int index = 0;
@@ -48,12 +48,12 @@ void game_manger::set_board(std::string board)
 	}
 }
 
-void game_manger::set_whos_turn(bool whos_turn)
+void Game_maneger::set_whos_turn(bool whos_turn)
 {
 	this->_whos_turn = whos_turn;
 }
 
-std::string game_manger::get_board_str() const
+std::string Game_maneger::get_board_str() const
 {
 	std::string board = "";
 	for (int i = 0; i < 8; i++)
@@ -82,7 +82,11 @@ std::string game_manger::get_board_str() const
 	return board;
 }
 
+<<<<<<< HEAD:game_manger.cpp
 bool  game_manger::lose(std::string king_location)
+=======
+bool  Game_maneger::lose(std::string& board, std::string king_location)
+>>>>>>> 995014288a2131553167b17ea054250419d0129b:Game_maneger.cpp
 {
 	std::string  temp_board = this->_board;
 	if (is_attacked(king_location, this->_pieces))//אם שח מט הוא ניצח
@@ -135,7 +139,7 @@ bool  game_manger::lose(std::string king_location)
 	return false; 
 }
 
-void game_manger::eat(std::string location, Piece* pieces[8][8])
+void Game_maneger::eat(std::string location, Piece* pieces[8][8])
 {
 
 	int r = 0;
@@ -148,7 +152,7 @@ void game_manger::eat(std::string location, Piece* pieces[8][8])
 	}
 }
 
-void game_manger::move(std::string location, std::string dest, Piece* pieces[8][8])
+void Game_maneger::move(std::string location, std::string dest, Piece* pieces[8][8])
 {
 	int dest_c = 0;
 	int dest_r = 0;
@@ -170,7 +174,7 @@ void game_manger::move(std::string location, std::string dest, Piece* pieces[8][
 	this->_board = get_board_str();
 }
 
-bool game_manger::is_attacked(std::string king_location, Piece* pieces[8][8])
+bool Game_maneger::is_attacked(std::string king_location, Piece* pieces[8][8])
 {
 	std::string location = "";
 	int king_r = 0;
@@ -195,7 +199,7 @@ bool game_manger::is_attacked(std::string king_location, Piece* pieces[8][8])
 	return false;
 }
 
-game_manger::~game_manger()
+Game_maneger::~Game_maneger()
 {
 	for (int i = 0; i < 8; i++)
 	{
