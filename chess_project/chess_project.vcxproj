@@ -148,6 +148,7 @@
     <ClInclude Include="..\targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Bishop.cpp" />
     <ClCompile Include="..\Game_maneger.cpp" />
     <ClCompile Include="..\King.cpp" />
     <ClCompile Include="..\Source.cpp" />
