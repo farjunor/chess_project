@@ -82,7 +82,7 @@ std::string game_manger::get_board_str() const
 	return board;
 }
 
-bool  game_manger::lose(std::string& board, std::string king_location)
+bool  game_manger::lose(std::string king_location)
 {
 	std::string  temp_board = this->_board;
 	if (is_attacked(king_location, this->_pieces))//אם שח מט הוא ניצח
@@ -105,18 +105,31 @@ bool  game_manger::lose(std::string& board, std::string king_location)
 					{
 						if (temp_pieces[i][j] != nullptr && temp_pieces[i][j]->get_is_black() == this->_whos_turn)
 						{
-							move(piece_to_str(temp_pieces[i][j]), { char('a' + k), char('8' - u) }, temp_pieces);
-							if (is_attacked(king_location, temp_pieces))
+							Piece* src_piece = temp_pieces[i][j];
+							Piece* dest_piece = temp_pieces[u][k];
+							if (!(u == i && k == j) && is_valid_move({ char('a' + j), char('8' - i) }, { char('a' + k), char('8' - u) }, src_piece))
 							{
-								this->_board = temp_board;
-								return true;
+								temp_pieces[u][k] = src_piece;
+								temp_pieces[i][j] = nullptr;
+								if (!is_attacked(king_location, temp_pieces))
+								{
+									this->_board = temp_board;
+									return false;
+								}
 							}
-							temp_pieces = this->_pieces;
+							for (int r = 0; r < 8; r++)
+							{
+								for (int c = 0; c < 8; c++)
+								{
+									temp_pieces[r][c] = this->_pieces[r][c];
+								}
+							}
 						}
 					}
 				}
 			}
 		}
+		return true;
 	}
 	this->_board = temp_board;
 	return false; 
