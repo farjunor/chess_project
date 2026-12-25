@@ -2,6 +2,8 @@
 #include "King.h"
 #include "Queen.h"
 #include "Bishop.h"
+#include "Rook.h"
+#include "Knight.h"
 #include "Game_maneger.h"
 #include <iostream>
 #include <string>
@@ -85,6 +87,14 @@ void Game_maneger::set_board(std::string board)
 		else if (ch == 'B' || ch == 'b')
 		{
 			this->_pieces[r][c] = new Bishop(loc, type_str, is_black);
+		}
+		else if (ch == 'R' || ch == 'r')
+		{
+			this->_pieces[r][c] = new Rook(loc, type_str, is_black);
+		}
+		else if (ch == 'N' || ch == 'n')
+		{
+			this->_pieces[r][c] = new Knight(loc, type_str, is_black);
 		}
 	}
 
