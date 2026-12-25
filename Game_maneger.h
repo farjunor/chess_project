@@ -6,8 +6,9 @@ class Game_maneger
 {
 private:
 	std::string _board;
-	bool _whos_turn; // true = black, false = white
-	Piece* _pieces[8][8] = {{nullptr}};
+	bool _whos_turn;
+	Piece* _pieces[8][8] = { { nullptr } };
+
 public:
 	Game_maneger();
 	void parse_loc(const std::string& loc, int& row, int& col);
@@ -21,7 +22,4 @@ public:
 	bool is_attacked(std::string king_location, Piece* pieces[8][8]);
 	bool lose(std::string king_location);
 	~Game_maneger();
-
-
-
 };
