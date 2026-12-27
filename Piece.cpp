@@ -16,12 +16,10 @@ std::string Piece::get_type() const
 {
     return _type;
 }
-
 std::string Piece::get_location() const
 {
     return _location;
 }
-
 bool Piece::get_is_black() const
 {
     return _isBlack;

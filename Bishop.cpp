@@ -3,28 +3,15 @@
 
 
 Bishop::Bishop(bool isBlack)
+	: Piece(isBlack ? "b" : "B", isBlack ? "c8" : "c1", isBlack)
 {
-	if (isBlack)
-	{
-		this->_type = "b";
-	}
-	else
-	{
-		this->_type = "B";
-	}
-	this->_isBlack = isBlack;
-	this->_location = isBlack ? "c8" : "c1";
 }
 
 Bishop::~Bishop()
 {
 }
 
-<<<<<<< HEAD
 bool Bishop::is_valid_move(std::string source, std::string destination, Piece* pieces[8][8])
-=======
-bool Bishop::is_valid_move(std::string source, std::string destination, Piece* pieces[8][8]) const
->>>>>>> 8c92e5dcdf47bdd7f841ee2678abf9648203d25e
 {
 	int row = '8' - source[1];
 	int col = source[0] - 'a';
