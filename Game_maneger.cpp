@@ -1,14 +1,20 @@
 #include "Piece.h"
+<<<<<<< HEAD
+#include "Rook.h"
+#include "King.h"
+#include "Bishop.h"
+=======
 #include "King.h"
 #include "Queen.h"
 #include "Bishop.h"
 #include "Rook.h"
 #include "Knight.h"
+>>>>>>> f165a78cb37c4187aea0ba1f1183aa0a19208336
 #include "Game_maneger.h"
 #include <iostream>
 #include <string>
 
-#define STARTING_BOARD "RNBQKBNRPPPPPPPP################################pppppppprnbqkbnr0"
+#define STARTING_BOARD "r###k##r################################################R###K##R0"
 
 Game_maneger::Game_maneger()
 {
@@ -61,6 +67,48 @@ void Game_maneger::set_board(std::string board)
 		}
 	}
 
+<<<<<<< HEAD
+	for (int i = 0; i < 8; i++)
+	{
+		for (int j = 0; j < 8; j++)
+		{
+			int idx = i * 8 + j;
+			if (idx >= (int)board.size())
+			{
+				break;
+			}
+			char ch = board[idx];
+			std::string loc = { char('a' + j), char('8' - i) };
+
+			switch (ch)
+			{
+			case 'r':
+				this->_pieces[i][j] = new Rook(loc, "r", true);
+				break;
+			case 'R':
+				this->_pieces[i][j] = new Rook(loc, "R", false);
+				break;
+			case 'k':
+				this->_pieces[i][j] = new King(true);
+				this->_pieces[i][j]->move(loc);
+				break;
+			case 'K':
+				this->_pieces[i][j] = new King(false);
+				this->_pieces[i][j]->move(loc);
+				break;
+			case 'b':
+				this->_pieces[i][j] = new Bishop(true);
+				this->_pieces[i][j]->move(loc);
+				break;
+			case 'B':
+				this->_pieces[i][j] = new Bishop(false);
+				this->_pieces[i][j]->move(loc);
+				break;
+			default:
+				this->_pieces[i][j] = nullptr;
+				break;
+			}
+=======
 	int limit = (board.size() < 64) ? static_cast<int>(board.size()) : 64;
 	for (int idx = 0; idx < limit; idx++)
 	{
@@ -95,6 +143,7 @@ void Game_maneger::set_board(std::string board)
 		else if (ch == 'N' || ch == 'n')
 		{
 			this->_pieces[r][c] = new Knight(loc, type_str, is_black);
+>>>>>>> f165a78cb37c4187aea0ba1f1183aa0a19208336
 		}
 	}
 
@@ -259,6 +308,96 @@ void Game_maneger::move(std::string location, std::string dest, Piece* pieces[8]
 	}
 
 	this->_board = get_board_str();
+}
+
+std::string Game_maneger::find_king(bool is_black) const
+{
+	std::string target = is_black ? "k" : "K";
+	for (int i = 0; i < 8; i++)
+	{
+		for (int j = 0; j < 8; j++)
+		{
+			if (this->_pieces[i][j] != nullptr && this->_pieces[i][j]->get_type() == target)
+			{
+				return std::string({ char('a' + j), char('8' - i) });
+			}
+		}
+	}
+	return "";
+}
+
+int Game_maneger::try_move(const std::string& msg)
+{
+	if (msg.size() < 4)
+	{
+		return 5;
+	}
+
+	std::string src = msg.substr(0, 2);
+	std::string dst = msg.substr(2, 2);
+
+	int src_r = 0, src_c = 0, dst_r = 0, dst_c = 0;
+	parse_loc(src, src_r, src_c);
+	parse_loc(dst, dst_r, dst_c);
+
+	if (src_r < 0 || src_r >= 8 || src_c < 0 || src_c >= 8 ||
+		dst_r < 0 || dst_r >= 8 || dst_c < 0 || dst_c >= 8)
+	{
+		return 5;
+	}
+
+	if (src_r == dst_r && src_c == dst_c)
+	{
+		return 7;
+	}
+
+	if (this->_pieces[src_r][src_c] == nullptr ||
+		this->_pieces[src_r][src_c]->get_is_black() != this->_whos_turn)
+	{
+		return 2;
+	}
+
+	if (this->_pieces[dst_r][dst_c] != nullptr &&
+		this->_pieces[dst_r][dst_c]->get_is_black() == this->_whos_turn)
+	{
+		return 3;
+	}
+
+	if (!this->_pieces[src_r][src_c]->is_valid_move(src, dst, this->_pieces))
+	{
+		return 6;
+	}
+
+	Piece* moving = this->_pieces[src_r][src_c];
+	Piece* captured = this->_pieces[dst_r][dst_c];
+	this->_pieces[dst_r][dst_c] = moving;
+	this->_pieces[src_r][src_c] = nullptr;
+	moving->move(dst);
+
+	std::string my_king = find_king(this->_whos_turn);
+	if (!my_king.empty() && is_attacked(my_king, this->_pieces))
+	{
+		this->_pieces[src_r][src_c] = moving;
+		this->_pieces[dst_r][dst_c] = captured;
+		moving->move(src);
+		return 4;
+	}
+
+	if (captured != nullptr)
+	{
+		delete captured;
+	}
+
+	this->_whos_turn = !this->_whos_turn;
+	this->_board = get_board_str();
+
+	std::string opp_king = find_king(this->_whos_turn);
+	if (!opp_king.empty() && is_attacked(opp_king, this->_pieces))
+	{
+		return 1;
+	}
+
+	return 0;
 }
 
 bool Game_maneger::is_attacked(std::string king_location, Piece* pieces[8][8])

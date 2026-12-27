@@ -19,6 +19,8 @@ public:
 	int who_wins(std::string& board, std::string location);
 	void eat(std::string location, Piece* pieces[8][8]);
 	void move(std::string location, std::string dest, Piece* pieces[8][8]);
+	int try_move(const std::string& msg);
+	std::string find_king(bool is_black) const;
 	bool is_attacked(std::string king_location, Piece* pieces[8][8]);
 	bool lose(std::string king_location);
 	~Game_maneger();
