@@ -1,4 +1,3 @@
-
 #pragma once
 #include <string>
 
@@ -7,6 +6,7 @@ class Piece
 protected:
 	std::string _type;
 	std::string _location;
+	bool _isAttacked;
 	bool _isBlack;
 
 public:
@@ -19,5 +19,5 @@ public:
 
 	void move(std::string newLocation);
 
-	virtual bool is_valid_move(std::string source, std::string destination, Piece* pieces[8][8]) = 0;
+	virtual bool is_valid_move(std::string source, std::string destination, Piece* pieces[8][8]) const = 0;
 };
