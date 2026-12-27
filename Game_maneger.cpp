@@ -1,20 +1,14 @@
 #include "Piece.h"
-<<<<<<< HEAD
-#include "Rook.h"
-#include "King.h"
-#include "Bishop.h"
-=======
 #include "King.h"
 #include "Queen.h"
 #include "Bishop.h"
 #include "Rook.h"
 #include "Knight.h"
->>>>>>> f165a78cb37c4187aea0ba1f1183aa0a19208336
 #include "Game_maneger.h"
 #include <iostream>
 #include <string>
 
-#define STARTING_BOARD "r###k##r################################################R###K##R0"
+#define STARTING_BOARD "rnbqkbnr################################################RNBQKBNR0"
 
 Game_maneger::Game_maneger()
 {
@@ -67,48 +61,6 @@ void Game_maneger::set_board(std::string board)
 		}
 	}
 
-<<<<<<< HEAD
-	for (int i = 0; i < 8; i++)
-	{
-		for (int j = 0; j < 8; j++)
-		{
-			int idx = i * 8 + j;
-			if (idx >= (int)board.size())
-			{
-				break;
-			}
-			char ch = board[idx];
-			std::string loc = { char('a' + j), char('8' - i) };
-
-			switch (ch)
-			{
-			case 'r':
-				this->_pieces[i][j] = new Rook(loc, "r", true);
-				break;
-			case 'R':
-				this->_pieces[i][j] = new Rook(loc, "R", false);
-				break;
-			case 'k':
-				this->_pieces[i][j] = new King(true);
-				this->_pieces[i][j]->move(loc);
-				break;
-			case 'K':
-				this->_pieces[i][j] = new King(false);
-				this->_pieces[i][j]->move(loc);
-				break;
-			case 'b':
-				this->_pieces[i][j] = new Bishop(true);
-				this->_pieces[i][j]->move(loc);
-				break;
-			case 'B':
-				this->_pieces[i][j] = new Bishop(false);
-				this->_pieces[i][j]->move(loc);
-				break;
-			default:
-				this->_pieces[i][j] = nullptr;
-				break;
-			}
-=======
 	int limit = (board.size() < 64) ? static_cast<int>(board.size()) : 64;
 	for (int idx = 0; idx < limit; idx++)
 	{
@@ -143,7 +95,6 @@ void Game_maneger::set_board(std::string board)
 		else if (ch == 'N' || ch == 'n')
 		{
 			this->_pieces[r][c] = new Knight(loc, type_str, is_black);
->>>>>>> f165a78cb37c4187aea0ba1f1183aa0a19208336
 		}
 	}
 

@@ -1,21 +1,9 @@
 #include "King.h"
-<<<<<<< HEAD
-#include "Game_maneger.h"
-#include <cmath>
-
-King::King(bool isBlack)
-	: Piece(isBlack ? "k" : "K", isBlack ? "e8" : "e1", isBlack)
-{
-=======
 #include <cmath>
 
 King::King(std::string location, std::string type, bool isAttack, bool isBlack) : Piece(type, location, isBlack)
 {
-	this->_location = location;
-	this->_type = type;
 	this->_isAttacked = isAttack;
-	this->_isBlack = isBlack;
->>>>>>> f165a78cb37c4187aea0ba1f1183aa0a19208336
 }
 
 King::~King()
