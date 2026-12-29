@@ -143,6 +143,7 @@
     <ClInclude Include="..\Game_maneger.h" />
     <ClInclude Include="..\King.h" />
     <ClInclude Include="..\Knight.h" />
+    <ClInclude Include="..\Pawn.h" />
     <ClInclude Include="..\Piece.h" />
     <ClInclude Include="..\Pipe.h" />
     <ClInclude Include="..\Queen.h" />
@@ -155,6 +156,7 @@
     <ClCompile Include="..\Game_maneger.cpp" />
     <ClCompile Include="..\King.cpp" />
     <ClCompile Include="..\knight.cpp" />
+    <ClCompile Include="..\Pawn.cpp" />
     <ClCompile Include="..\Piece.cpp" />
     <ClCompile Include="..\Queen.cpp" />
     <ClCompile Include="..\Rook.cpp" />

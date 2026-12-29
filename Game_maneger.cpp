@@ -4,11 +4,12 @@
 #include "Bishop.h"
 #include "Rook.h"
 #include "Knight.h"
+#include "Pawn.h"
 #include "Game_maneger.h"
 #include <iostream>
 #include <string>
 
-#define STARTING_BOARD "rnbqkbnr################################################RNBQKBNR0"
+#define STARTING_BOARD "rnbqkbnrpppppppp################################PPPPPPPPRNBQKBNR0"
 
 Game_maneger::Game_maneger()
 {
@@ -95,6 +96,10 @@ void Game_maneger::set_board(std::string board)
 		else if (ch == 'N' || ch == 'n')
 		{
 			this->_pieces[r][c] = new Knight(loc, type_str, is_black);
+		}
+		else if (ch == 'P' || ch == 'p')
+		{
+			this->_pieces[r][c] = new Pawn(loc, type_str, is_black);
 		}
 	}
 
@@ -345,10 +350,78 @@ int Game_maneger::try_move(const std::string& msg)
 	std::string opp_king = find_king(this->_whos_turn);
 	if (!opp_king.empty() && is_attacked(opp_king, this->_pieces))
 	{
+		if (is_checkmate(this->_whos_turn))
+		{
+			return 8;
+		}
 		return 1;
 	}
 
 	return 0;
+}
+
+bool Game_maneger::is_checkmate(bool is_black)
+{
+	std::string king_loc = find_king(is_black);
+	if (king_loc.empty() || !is_attacked(king_loc, this->_pieces))
+	{
+		return false;
+	}
+
+	for (int r = 0; r < 8; r++)
+	{
+		for (int c = 0; c < 8; c++)
+		{
+			Piece* moving = this->_pieces[r][c];
+			if (moving == nullptr || moving->get_is_black() != is_black)
+			{
+				continue;
+			}
+
+			std::string src = { char('a' + c), char('8' - r) };
+			for (int tr = 0; tr < 8; tr++)
+			{
+				for (int tc = 0; tc < 8; tc++)
+				{
+					if (r == tr && c == tc)
+					{
+						continue;
+					}
+
+					if (this->_pieces[tr][tc] != nullptr &&
+						this->_pieces[tr][tc]->get_is_black() == is_black)
+					{
+						continue;
+					}
+
+					std::string dst = { char('a' + tc), char('8' - tr) };
+					if (!moving->is_valid_move(src, dst, this->_pieces))
+					{
+						continue;
+					}
+
+					Piece* captured = this->_pieces[tr][tc];
+					this->_pieces[tr][tc] = moving;
+					this->_pieces[r][c] = nullptr;
+					moving->move(dst);
+
+					std::string new_king_loc = find_king(is_black);
+					bool still_attacked = !new_king_loc.empty() && is_attacked(new_king_loc, this->_pieces);
+
+					this->_pieces[r][c] = moving;
+					this->_pieces[tr][tc] = captured;
+					moving->move(src);
+
+					if (!still_attacked)
+					{
+						return false;
+					}
+				}
+			}
+		}
+	}
+
+	return true;
 }
 
 bool Game_maneger::is_attacked(std::string king_location, Piece* pieces[8][8])

@@ -50,9 +50,7 @@ void main()
 	char msgToGraphics[1024];
 	Game_maneger game;
 
-	strcpy_s(msgToGraphics, game.get_board_str().c_str());
-
-	p.sendMessageToGraphics(msgToGraphics);   // send the board string
+	p.sendMessageToGraphics(game.get_board_str().c_str());   // send the board string
 
 	// get message from graphics
 	string msgFromGraphics = p.getMessageFromGraphics();
@@ -62,7 +60,7 @@ void main()
 		// handle the string sent from graphics according to the protocol. Ex: e2e4 (move e2 to e4)
 		int result = game.try_move(msgFromGraphics);
 		msgToGraphics[0] = (char)(result + '0');
-		msgToGraphics[1] = 0;
+		msgToGraphics[1] = '\0';
 
 		// return result to graphics
 		p.sendMessageToGraphics(msgToGraphics);
